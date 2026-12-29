@@ -163,7 +163,7 @@ check_python_env(){
   else
     (echo >&2 "${GOODTOGO} python3 is installed")
     PYTHON_VERSION=$(python3 --version | cut -d ' ' -f 2)
-    REQUIRED_VERSION="3.8"
+    REQUIRED_VERSION="3.10"
     if [ "$(printf '%s\n' "$REQUIRED_VERSION" "$PYTHON_VERSION" | sort -V | head -n1)" = "$REQUIRED_VERSION" ]; then
       (echo >&2 "${GOODTOGO} python3 ($PYTHON_VERSION) is supported")
       check_ansible_env
@@ -177,7 +177,7 @@ check_python_env(){
 
 check_python_venv(){
     PYTHON_INSTALLED=$(ls -1 /usr/bin/python* | grep '.*[3]\(.[0-9]\+\)\?$')
-    REQUIRED_VERSION="3.8"
+    REQUIRED_VERSION="3.10"
     GOOD_PYTHON=""
     (echo >&2 "${GOODTOGO} Supported python3 interpreter :")
     for python_interpreter in $PYTHON_INSTALLED;  do
@@ -239,16 +239,16 @@ check_ansible_env(){
   ANSIBLE_CORE_CHECK=$(python3 -m pip --disable-pip-version-check list|grep -c ansible-core)
   if [ "$ANSIBLE_CORE_CHECK" -eq 1 ]; then
     ANSIBLE_VERSION=$(python3 -m pip --disable-pip-version-check list|grep ansible-core|cut -d ' ' -f 2-|sed -e 's/ //g' )
-    REQUIRED_VERSION="2.12.6"
+    REQUIRED_VERSION="2.17.14"
     if [ "$(printf '%s\n' "$REQUIRED_VERSION" "$ANSIBLE_VERSION" | sort -V | head -n1)" = "$REQUIRED_VERSION" ]; then
       (echo >&2 "  ${GOODTOGO} ansible-core $ANSIBLE_VERSION  is supported")
     else
       (echo >&2 "  ${ERROR} $ANSIBLE_VERSION  is not supported consider doing :")
-      echo "        python3 -m pip install ansible-core==2.12.6"
+      echo "        python3 -m pip install ansible-core==2.17.14"
     fi
   else
     (echo >&2 "  ${ERROR} ansible-core is not installed consider doing :")
-    echo "        python3 -m pip install ansible-core==2.12.6"
+    echo "        python3 -m pip install ansible-core==2.17.14"
   fi
 
   PYWINRM_CHECK=$(python3 -m pip --disable-pip-version-check list |grep -c pywinrm )

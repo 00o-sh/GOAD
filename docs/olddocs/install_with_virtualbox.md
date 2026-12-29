@@ -15,8 +15,8 @@
     - vagrant-reload
 
 - Provisioning with python
-  - Python3 (>=3.8)
-  - [ansible-core==2.12.6](https://docs.ansible.com/ansible/latest/index.html)
+  - Python3 (>=3.10)
+  - [ansible-core==2.17.14](https://docs.ansible.com/ansible/latest/index.html)
   - pywinrm
 
 - Or provisioning With Docker
@@ -76,14 +76,14 @@ gem install winrm winrm-fs winrm-elevated
 
 - If you want to play ansible from your host or a linux vm you should launch the following commands :
 
-- *Create a python >= 3.8 virtualenv*
+- *Create a python >= 3.10 virtualenv*
 
 ```bash
 sudo apt install git
 git clone git@github.com:Orange-Cyberdefense/GOAD.git
 cd GOAD/ansible
-sudo apt install python3.8-venv
-python3.8 -m virtualenv .venv
+sudo apt install python3.10-venv
+python3.10 -m virtualenv .venv
 source .venv/bin/activate
 ```
 
@@ -94,7 +94,7 @@ source .venv/bin/activate
 
 ```
 python3 -m pip install --upgrade pip
-python3 -m pip install ansible-core==2.12.6
+python3 -m pip install ansible-core==2.17.14
 python3 -m pip install pywinrm
 ```
 

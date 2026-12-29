@@ -1,16 +1,15 @@
-FROM ubuntu:22.04
+FROM ubuntu:24.04
 
-RUN apt-get update \
-    && apt-get install -y python3-pip
-
-RUN pip install --upgrade pip
-RUN pip install ansible-core==2.12.6
-RUN pip install pywinrm
-
-RUN apt-get update -y && \
+RUN apt-get update && \
     DEBIAN_FRONTEND=noninteractive apt-get install -y --no-install-recommends \
-    sshpass lftp rsync openssh-client
+    python3-pip python3-venv sshpass lftp rsync openssh-client && \
+    rm -rf /var/lib/apt/lists/*
 
-COPY ./ansible/requirements.yml .
+RUN python3 -m venv /opt/ansible
+ENV PATH="/opt/ansible/bin:$PATH"
+
+RUN pip install --no-cache-dir ansible-core==2.18.20 pywinrm==0.5.0
+
+COPY ./ansible/requirements_311.yml requirements.yml
 
 RUN ansible-galaxy install -r requirements.yml
