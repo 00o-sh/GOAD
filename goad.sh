@@ -11,10 +11,10 @@ then
   echo "Python version in use : $version"
   # Convert the version to comparable format (removes the dot and treats it as an integer)
   version_numeric=$(echo $version | awk -F. '{printf "%d%02d%02d\n", $1, $2, $3}')
-  # Check if the version is >= 3.8.0
-  if [ "$version_numeric" -ge 30800 ]; then
-      # echo "Python version is >= 3.8.0
-      echo 'python version >= 3.8 ok'
+  # Check if the version is >= 3.10
+  if [ "$version_numeric" -ge 31000 ]; then
+      # echo "Python version is >= 3.10
+      echo 'python version >= 3.10 ok'
       if [ "$version_numeric" -lt 31100 ]; then
         # python version < 3.11
         requirement_file="requirements.yml"
@@ -23,7 +23,7 @@ then
         requirement_file="requirements_311.yml"
       fi
   else
-      echo "Python version is < 3.8 please update python before install"
+      echo "Python version is < 3.10 please update python before install"
       exit
   fi
 

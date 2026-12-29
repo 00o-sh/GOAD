@@ -1,13 +1,13 @@
-rich
-psutil
-Jinja2
-pyyaml
+rich>=15.0.0,<16
+psutil>=7.2.2,<8
+Jinja2>=3.1.6,<4
+PyYAML>=6.0.3,<7
 # AZURE
-azure-identity
-azure-mgmt-compute
-azure-mgmt-network
+azure-identity>=1.27.1,<2
+azure-mgmt-compute>=39.1.0,<40
+azure-mgmt-network>=34.0.0,<35
 # AWS
-boto3
+boto3>=1.45.0,<2
 # Proxmox
-proxmoxer
-requests
+proxmoxer>=2.3.0,<3
+requests>=2.34.2,<3

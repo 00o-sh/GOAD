@@ -9,7 +9,7 @@ sudo apt-get install -y git python3-venv python3-pip sshpass
 
 # Install ansible and pywinrm
 python3 -m pip install --upgrade pip
-python3 -m pip install ansible-core==2.12.6
+python3 -m pip install ansible-core==2.17.14
 python3 -m pip install pywinrm
 
 # Install the required ansible libraries

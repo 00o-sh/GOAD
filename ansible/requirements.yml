@@ -1,14 +1,19 @@
 ---
 collections:
   # Install a collection from Ansible Galaxy.
+  # version 3 of the windows collections drops the domain modules used here
   - name: ansible.windows
-    version: 1.11.0
+    version: 2.8.0
+  # community.general 13 needs ansible-core >= 2.18
   - name: community.general
+    version: 12.6.0
   - name: community.windows
-    version: 1.11.0
+    version: 2.4.0
   - name: chocolatey.chocolatey
   - name: community.crypto
+  # community.mysql is still needed by the geerlingguy.mysql role
   - name: community.mysql
+  - name: ansible.mysql
   - name: scicore.guacamole
   - name: ansible.posix
 # - name: goad.windows
